@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JOWBSS LIMITED | Online Course Facilitator</title>
+<style>
+  body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#222;background:#fff;line-height:1.5}
+  .top{background:#0b1f3a;color:#fff;padding:10px 16px;font-size:14px;text-align:center}
+  .top a{color:#f5c542;text-decoration:none;font-weight:bold;margin:0 6px}
+  header{background:#fff;border-bottom:4px solid #0b1f3a;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+
+  /* LOGO PLACEHOLDER */
+  .logo-box{
+    width:240px;
+    height:82px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#fff;
+    border:1px dashed #ccc;
+    overflow:hidden;
+  }
+  .logo-box img{
+    max-width:100%;
+    max-height:100%;
+    width:auto;
+    height:auto;
+    display:block;
+  }
+
+  .hero{background:#0b1f3a;color:#fff;padding:40px 16px;text-align:center}
+  .hero h1{margin:0 0 10px;font-size:28px}
+  .hero h1 span{color:#f5c542}
+  .hero p{max-width:700px;margin:0 auto 18px;color:#dbe4f0}
+  .btn{display:inline-block;padding:11px 18px;border-radius:6px;text-decoration:none;font-weight:bold;margin:4px;font-size:14px;border:none;cursor:pointer}
+  .wa{background:#25D366;color:#fff}
+  .gold{background:#d4a017;color:#0b1f3a}
+  .dark{background:#0b1f3a;color:#fff}
+  .wrap{max-width:1150px;margin:0 auto;padding:30px 16px}
+  h2{text-align:center;color:#0b1f3a;margin:0 0 8px;font-size:24px}
+  h2 span{color:#d4a017}
+  .sub{text-align:center;color:#555;margin:0 0 20px;font-size:14px}
+  .notice{background:#fff8e6;border:2px solid #d4a017;padding:12px 16px;border-radius:8px;margin-bottom:20px;font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .card{background:#fdfaf2;border:1px solid #ddd;border-top:4px solid #0b1f3a;border-radius:8px;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+  .card h3{margin:4px 0;color:#0b1f3a;font-size:17px}
+  .meta{font-size:13px;color:#555;margin-bottom:8px}
+  .tag{background:#d4a017;color:#0b1f3a;font-size:11px;font-weight:bold;padding:2px 7px;border-radius:3px;margin-left:6px}
+  .pay{background:#fff;border:1px dashed #d4a017;padding:10px;border-radius:6px;font-size:13px;margin-bottom:10px}
+  .pay div{display:flex;justify-content:space-between;padding:2px 0}
+  .red{color:#c91c1c;font-weight:900;font-size:16px}
+  .navy{color:#0b1f3a;font-weight:bold}
+  .note{font-size:11px;color:#555;margin-top:4px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+  .btn-sm{display:block;text-align:center;padding:8px 4px;border-radius:5px;text-decoration:none;font-size:12px;font-weight:bold}
+  .wa-sm{background:#25D366;color:#fff}
+  .dep-sm{background:#d4a017;color:#0b1f3a}
+  .em-sm{background:#0b1f3a;color:#fff}
+  .out-sm{background:#555;color:#fff;width:100%;border:none;cursor:pointer;margin-bottom:6px;padding:8px 4px;border-radius:5px;font-size:12px;font-weight:bold;display:block;text-align:center}
+
+  .form-box{max-width:850px;margin:0 auto;background:#fdfaf2;border:2px solid #0b1f3a;border-radius:8px;padding:20px}
+  .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:12px}
+  label{display:block;font-size:12px;font-weight:bold;color:#0b1f3a;margin-bottom:3px}
+  input,select{width:100%;padding:8px;border:1px solid #ccc;border-radius:4px;box-sizing:border-box}
+  .sum{background:#0b1f3a;color:#fff;padding:12px;border-radius:6px;display:flex;justify-content:space-around;text-align:center;margin:12px 0;font-size:14px}
+  .bank{background:#fff8e6;border:1px dashed #d4a017;padding:10px;border-radius:6px;font-size:13px}
+  footer{background:#0b1f3a;color:#cbd5e1;text-align:center;padding:20px;font-size:13px;margin-top:30px}
+  footer strong{color:#f5c542}
+
+  /* COURSE OUTLINE MODAL */
+  .modal-bg{
+    display:none;
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:rgba(0,0,0,0.6);
+    z-index:999;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+  }
+  .modal-bg.open{display:flex}
+  .modal{
+    background:#fff;
+    max-width:620px;
+    width:100%;
+    max-height:88vh;
+    overflow-y:auto;
+    border-radius:10px;
+    border-top:5px solid #0b1f3a;
+    padding:22px;
+    box-shadow:0 12px 35px rgba(0,0,0,0.3);
+  }
+  .modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:2px solid #d4a017;padding-bottom:10px;margin-bottom:12px}
+  .modal-head h3{margin:0;color:#0b1f3a;font-size:20px}
+  .close-x{background:#c91c1c;color:#fff;border:none;border-radius:5px;font-size:18px;font-weight:bold;padding:4px 10px;cursor:pointer}
+  .modal-meta{font-size:13px;color:#555;margin-bottom:12px;font-weight:bold}
+  .modal ul{padding-left:20px;margin:8px 0 14px}
+  .modal ul li{margin-bottom:6px;font-size:14px}
+  .modal-pay{background:#fff8e6;border:1px dashed #d4a017;padding:10px;border-radius:6px;font-size:13px;margin-bottom:16px}
+  .modal-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+</style>
+</head>
+<body>
+
+<div class="top">
+  Tel / WhatsApp:
+  <a href="https://wa.me/67581824031" target="_blank">+675 81824031</a> /
+  <a href="https://wa.me/67570834036" target="_blank">+675 70834036</a> |
+  Email:
+  <a href="mailto:jowbsslimited@gmail.com">jowbsslimited@gmail.com</a> /
+  <a href="mailto:solomon.kaia071@gmail.com">solomon.kaia071@gmail.com</a>
+</div>
+
+<header>
+  <!-- PLACE YOUR ACTUAL LOGO IMAGE HERE AS logo.jpg -->
+  <div class="logo-box">
+    <img src="logo.jpg" alt="JOWBSS LIMITED Logo">
+  </div>
+  <div>
+    <a class="btn dark" href="#courses">Courses & Fees</a>
+    <a class="btn dark" href="#enroll">Enroll Form</a>
+    <a class="btn wa" href="https://wa.me/67581824031?text=Hello%20JOWBSS%20LIMITED" target="_blank">WhatsApp Us</a>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Distance Education Learning & <span>Skills Training</span></h1>
+  <p>Enrollment is open to anyone willing to learn and develop their knowledge and skills. Learn remotely via WhatsApp, Telegram, or Email. Pay 100% Full or 50% Deposit to unlock the first half of lessons.</p>
+  <a class="btn wa" href="https://wa.me/67581824031?text=Hello%20JOWBSS%20LIMITED,%20I%20want%20to%20enroll" target="_blank">Learn Through WhatsApp (+675 81824031)</a>
+  <a class="btn gold" href="#courses">View 12 Courses & Fees</a>
+</div>
+
+<div class="wrap" id="courses">
+  <h2>Our 12 Professional <span>Short Courses</span></h2>
+  <p class="sub">Click "Course Outline" to view modules, or click Pay Full / 50% Deposit to enroll on WhatsApp.</p>
+
+  <div class="notice">
+    <strong>Payment Rule:</strong> Pay <strong>100% Full Payment</strong> upfront, OR pay <strong>50% Initial Deposit</strong> to unlock the first half (1/2) of the lessons. Upon completion of the first half, pay the remaining <strong>50% balance</strong> to unlock the complete balance of course lessons and certification.
+  </div>
+
+  <div class="grid">
+
+    <!-- 01 -->
+    <div class="card">
+      <div>
+        <span class="tag">NEW</span><h3>01. Banking and Finance</h3>
+        <div class="meta">Duration: 4–6 Weeks</div>
+        <div class="pay">
+          <div><span>Full Payment (100%):</span><span class="red">K800.00</span></div>
+          <div><span>50% Deposit (1st Half):</span><span class="navy">K400.00</span></div>
+          <div><span>50% Balance (After Completion):</span><span class="navy">K400.00</span></div>
+          <div class="note">Pay K400 to unlock 1st half of lessons; upon completion pay K400 to unlock complete lessons.</div>
+        </div>
+      </div>
+      <div>
+        <button class="out-sm" onclick="showOutline(0)">📘 View Course Outline</button>
+        <div class="row">
+          <a class="btn-sm wa-sm" target="_blank" href="https://wa.me/67581824031?text=I%20want%20to%20enroll%20in%2001.%20Banking%20and%20Finance%20-%20100%25%20Full%20Payment%20(K800)">Pay Full K800</a>
+          <a class="btn-sm dep-sm" target="_blank" href="https://wa.me/67581824031?text=I%20want%20to%20enroll%20in%2001.%20Banking%20and%20Finance%20-%2050%25%20Deposit%20(K400)%20to%20unlock%201st%20half%20lessons;%20K400%20balance%20after%20completion">50% Deposit K400</a>
+        </div>
+        <a class="btn-sm em-sm" href="mailto:jowbsslimited@gmail.com?cc=solomon.kaia071@gmail.com&subject=Enroll:%20Banking%20and%20Finance&body=I%20want%20to%20enroll%20in%20Banking%20and%20Finance%20(K800)">Email Enrollment</a>
+      </div>
+    </div>
+
+    <!-- 02 -->
+    <div class="card">
+      <div>
+        <span class="tag">NEW</span><h3>02. Data Analysis</h3>
+        <div class="meta">Duration: 3–4 Weeks</div>
+        <div class="pay">
+          <div><span>Full Payment (100%):</span><span class="red">K750.00</span></div>
+          <div><span>50% Deposit (1st Half):</span><span class="navy">K375.00</span></div>
+          <div><span>50% Balance (After Completion):</span><span class="navy">K375.00</span></div>
+          <div class="note">Pay K375 to unlock 1st half of lessons; upon completion pay K375 to unlock complete lessons.</div>
+        </div>
+      </div>
+      <div>
+        <button class="out-sm" onclick="showOutline(1)">📘 View Course Outline</button>
+        <div class="row">
+          <a class="btn-sm wa-sm" target="_blank" href="https://wa.me/67581824031?text=I%20want%20to%20enroll%20in%2002.%20Data%20Analysis%20-%20100%25%20Full%20Payment%20(K750)">Pay Full K750</a>
+          <a class="btn-sm dep-sm" target="_blank" href="https://wa.me/67581824031?text=I%20want%20to%20enroll%20in%2002.%20Data%20Analysis%20-%2050%25%20Deposit%20(K375)%20to%20unlock%201st%20half%20lessons;%20K375%20balance%20after%20completion">50% Deposit K375</a>
+        </div>
+        <a class="btn-sm em-sm" href="mailto:jowbsslimited@gmail.com?cc=solomon.kaia071@gmail.com&subject=Enroll:%20Data%20Analysis&body=I%20want%20to%20enroll%20in%20Data%20Analysis%20(K750)">Email Enrollment</a>
+      </div>
+    </div>
+
+    <!-- 03 -->
+    <div class="card">
+      <div>
+        <h3>03. Accounts Officer Basics</h3>
+        <div class="meta">Duration: 3 Weeks</div>
+        <div class="pay">
+          <div><span>Full Payment (100%):</span><span class="red">K500.00</span></div>
+          <div><span>50% Deposit (1st Half):</span><span class="navy">K250.00</span></div>
+          <div><span>50% Balance (After Completion):</span><span class="navy">K250.00</span></div>
+          <div class="note">Pay K250 to unlock 1st half of lessons; upon completion pay K250 to unlock complete lessons.</div>
+        </div>
+      </div>
+      <div>
+        <button class="out-sm" onclick="showOutline(2)">📘 View Course Outline</button>
+        <div class="row">
+          <a class="btn-sm wa-sm" target="_blank" href="https://wa.me/67581824031?text=I%20want%20to%20enroll%20in%2003.%20Accounts%20Officer%20Basics%20-%20100%25%20Full%20Payment%20(K500)">Pay Full K500</a>
+          <a class="btn-sm dep-sm" target="_blank" href="https://wa.me/67581824031?text=I%20want%20to%20enroll%20in%2003.%20Accounts%20Officer%20Basics%20-%2050%25%20Deposit%20(K250)%20to%20unlock%201st%20half%20lessons;%20K250%20balance%20after%20completion">50% Deposit K250</a>
+        </div>
+        <a class="btn-sm em-sm" href="mailto:jowbsslimited@gmail.com?cc=solomon.kaia071@gmail.com&subject=Enroll:%20Accounts%20Officer%20Basics&body=I%20want%20to%20enroll%20in%20Accounts%20Officer%20Basics%20(K500)">Email Enrollment</a>
+      </div>
+    </div>
+
+    <!-- 04 -->
+    <div class="card">
+      <div>
+        <h3>04. Microsoft Excel for Professionals</h3>
+        <div class="meta">Duration: 2–3 Weeks</div>
+        <div class="pay">
+          <div><span>Full Payment (100%):</span><span class="red">K400.00</span></div>
+          <div><span>50% Deposit (1st Half):</span><span class="navy">K200.00</span></div>
+          <div><span>50% Balance (After Completion):</span><span class="navy">K200.00</span></div>
+          <div class="note">Pay K200 to unlock 1st half of lessons; upon completion pay K200 to unlock complete lessons.</div>
+        </div>
+      </div>
+      <div>
+        <button class="out-sm" onclick="showOutline(3)">📘 View Course Outline</button>
+        <div class="row">
+          <a class="btn-sm wa-sm" target="_blank" href="https://wa.me/67581824031?text=I%20want%20to%20enroll%20in%2004.%20Microsoft%20Excel%20for%20Professionals%20-%20100%25%20Full%20Payment%20(K400)">Pay Full K400</a>
+          <a class="btn-sm dep-sm" target="_blank" href="https://wa.me/67581824031?text=I%20want%20to%20enroll%20in%2004.%20Microsoft%20Excel%20for%20Professionals%20-%2050%25%20Deposit%20(K200)%20to%20unlock%201st%20half%20lessons;%20K200%20balance%20after%20completion">50% Deposit K200</a>
+        </div>
+        <a class="btn-sm em-sm" href="mailto:jowbsslimited@gmail.com?cc=solomon.kaia071@gmail.com&subject=Enroll:%20Microsoft%20Excel&body=I%20want%20to%20enroll%20in%20Microsoft%20Excel%20for%20Professionals%20(K400)">Email Enrollment</a>
+      </div>
+    </div>
+
+    <!-- 05 -->
+    <div class="card">
+      <div>
+        <h3>05. Stock & Inventory Control</h3>
+        <div class="meta">Duration: 3 Weeks</div>
+        <div class="pay">
+          <div><span>Full Payment (100%):</span><span class="red">K450.00</span></div>
+          <div><span>50% Deposit (1st Half):</span><span class="navy">K225.00</span></div>
+          <div><span>50% Balance (After Completion):</span><span class="navy">K225.00</span></div>
+          <div class="note">Pay K225 to unlock 1st half of lessons; upon completion pay K225 to unlock complete lessons.</div>
+        </div>
+      </div>
+      <div>
+        <button class="out-sm" onclick="showOutline(4)">📘 View Course Outline</button>
+        <div class="row">
+          <a class="btn-sm wa-sm" target="_blank" href="https://wa.me/67581824031?text=I%20want%20to%20enroll%20in%2005.%20Stock%20and%20Inventory%20Control%20-%20100%25%20Full%20Payment%20(K450)">Pay Full K450</a>
+          <a class="btn-sm dep-sm" target="_blank" href="https://wa.me/67581824031?text=I%20want%20to%20enroll%20in%2005.%20Stock%20and%20Inventory%20Control%20-%2050%25%20Deposit%20(K225)%20to%20unlock%201st%20half%20lessons;%20K225%20balance%20after%20completion">50% Deposit K225</a>
+        </div>
+        <a class="btn-sm em-sm" href="mailto:jowbsslimited@gmail.com?cc=solomon.kaia071@gmail.com&subject=Enroll:%20Stock%20and%20Inventory%20Control&body=I%20want%20to%20enroll%20in%20Stock%20and%20Inventory%20Control%20(K450)">Email Enrollment</a>
+      </div>
+    </div>
+
+    <!-- 06 -->
+    <div class="card">
+      <div>
+        <h3>06. Purchasing Officer Training</h3>
+        <div class="meta">Duration: 3 Weeks</div>
+        <div class="pay">
+          <div><span>Full Payment (100%):</span><span class="red">K450.00</span></div>
+          <div><span>50% Deposit (1st Half):</span><span class="navy">K225.00</span></div>
+          <div><span>50% Balance (After Completion):</span><span class="navy">K225.00</span></div>
+          <div class="note">Pay K225 to unlock 1st half of lessons; upon completion pay K225 to unlock complete lessons.</div>
+        </div>
+      </div>
+      <div>
+        <button class="out-sm" onclick="showOutline(5)">📘 View Course Outline</button>
+        <div class="row">
+          <a class="btn-sm wa-sm" target="_blank" href="https://wa.me/67581824031?text=I%20want%20to%20enroll%20in%2006.%20Purchasing%20Officer%20Training%20-%20100%25%20Full%20Payment%20(K450)">Pay Full K450</a>
+          <a class="btn-sm dep-sm" target="_blank" href="https://wa.me/67581824031?text=I%20want%20to%20enroll%20in%2006.%20Purchasing%20Officer%20Training%20-%2050%25%20Deposit%20(K225)%20to%20unlock%201st%20half%20lessons;%20K225%20balance%20after%20completion">50% Deposit K225</a>
+        </div>
+        <a class="btn-sm em-sm" href="mailto:jowbsslimited@gmail.com?cc=solomon.kaia071@gmail.com&subject=Enroll:%20Purchasing%20Officer%20Training&body=I%20want%20to%20enroll%20in%20Purchasing%20Officer%20Training%20(K450)">Email Enrollment</a>
+      </div>
+    </div>
+
+    <!-- 07 -->
+    <div class="card">
+      <div>
+        <h3>07. Executive Assessment & Leadership</h3>
+        <div class="meta">Duration: 4 Weeks</div>
+        <div class="pay">
+          <div><span>Full Payment (100%):</span><span class="red">K500.00</span></div>
+          <div><span>50% Deposit (1st Half):</span><span class="navy">K250.00</span></div>
+          <div><span>50% Balance (After Completion):</span><span class="navy">K250.00</span></div>
+          <div class="note">Pay K250 to unlock 1st half of lessons; upon completion pay K250 to unlock complete lessons.</div>
+        </div>
+      </div>
+      <div>
+        <button class="out-sm" onclick="showOutline(6)">📘 View Course Outline</button>
+        <div class="row">
+          <a class="btn-sm wa-sm" target="_blank" href="https://wa.me/67581824031?text=I%20want%20to%20enroll%20in%2007.%20Executive%20Assessment%20and%20Leadership%20-%20100%25%20Full%20Payment%20(K500)">Pay Full K500</a>
+          <a class="btn-sm dep-sm" target="_blank" href="https://wa.me/67581824031?text=I%20want%20to%20enroll%20in%2007.%20Executive%20Assessment%20and%20Leadership%20-%2050%25%20Deposit%20(K250)%20to%20unlock%201st%20half%20lessons;%20K250%20balance%20after%20completion">50% Deposit K250</a>
+        </div>
+        <a class="btn-sm em-sm" href="mailto:jowbsslimited@gmail.com?cc=solomon.kaia071@gmail.com&subject=Enroll:%20Executive%20Assessment%20and%20Leadership&body=I%20want%20to%20enroll%20in%20Executive%20Assessment%20and%20Leadership%20(K500)">Email Enrollment</a>
+      </div>
+    </div>
+
+    <!-- 08 -->
+    <div class="card">
+      <div>
+        <h3>08. Public Relations & Corporate Communications</h3>
+        <div class="meta">Duration: 3 Weeks</div>
+        <div class="pay">
+          <div><span>Full Payment (100%):</span><span class="red">K400.00</span></div>
+          <div><span>50% Deposit (1st Half):</span><span class="navy">K200.00</span></div>
+          <div><span>50% Balance (After Completion):</span><span class="navy">K200.00</span></div>
+          <div class="note">Pay K200 to unlock 1st half of lessons; upon completion pay K200 to unlock complete lessons.</div>
+        </div>
+      </div>
+      <div>
+        <button class="out-sm" onclick="showOutline(7)">📘 View Course Outline</button>
+        <div class="row">
+          <a class="btn-sm wa-sm" target="_blank" href="https://wa.me/67581824031?text=I%20want%20to%20enroll%20in%2008.%20Public%20Relations%20and%20Corporate%20Communications%20-%20100%25%20Full%20Payment%20(K400)">Pay Full K400</a>
+          <a class="btn-sm dep-sm" target="_blank" href="https://wa.me/67581824031?text=I%20want%20to%20enroll%20in%2008.%20Public%20Relations%20and%20Corporate%20Communications%20-%2050%25%20Deposit%20(K200)%20to%20unlock%201st%20half%20lessons;%20K200%20balance%20after%20completion">50% Deposit K200</a>
+        </div>
+        <a class="btn-sm em-sm" href="mailto:jowbsslimited@gmail.com?cc=solomon.kaia071@gmail.com&subject=Enroll:%20Public%20Relations%20and%20Corporate%20Communications&body=I%20want%20to%20enroll%20in%20Public%20Relations%20and%20Corporate%20Communications%20(K400)">Email Enrollment</a>
+      </div>
+    </div>
+
+    <!-- 09 -->
+    <div class="card">
+      <div>
+        <h3>09. Stores Management</h3>
+        <div class="meta">Duration: 2–3 Weeks</div>
+        <div class="pay">
+          <div><span>Full Payment (100%):</span><span class="red">K450.00</span></div>
+          <div><span>50% Deposit (1st Half):</span><span class="navy">K225.00</span></div>
+          <div><span>50% Balance (After Completion):</span><span class="navy">K225.00</span></div>
+          <div class="note">Pay K225 to unlock 1st half of lessons; upon completion pay K225 to unlock complete lessons.</div>
+        </div>
+      </div>
+      <div>
+        <button class="out-sm" onclick="showOutli
